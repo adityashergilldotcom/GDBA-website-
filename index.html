@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaya District Basketball Association | Official Website</title>
+<meta name="description" content="Official website of Gaya District Basketball Association (GDBA) — promoting basketball, developing players and building champions in Gaya, Bihar. Affiliated with Bihar Basketball Association.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12233D;
+    --navy-deep:#0B1729;
+    --saffron:#D98A2B;
+    --saffron-deep:#B06A1B;
+    --chalk:#F5F1E8;
+    --red:#B23A2E;
+    --gold:#D4A93C;
+    --green:#1E6B4C;
+    --ink:#1B1B1B;
+    --line: rgba(245,241,232,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Inter', sans-serif; background:var(--chalk); color:var(--ink); line-height:1.5; }
+  h1,h2,h3,.display{ font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.02em; }
+  .mono{ font-family:'Roboto Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  img{max-width:100%;display:block;}
+  button{ font-family:inherit; }
+  ul{ list-style:none; }
+
+  /* ===== TOP UTILITY BAR ===== */
+  .topbar{ background:var(--navy-deep); color:rgba(245,241,232,0.75); font-family:'Roboto Mono'; font-size:11.5px; padding:7px 24px; }
+  .topbar-inner{ max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .topbar-left{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .topbar-left a:hover{ color:var(--saffron); }
+  .topbar-right{ display:flex; gap:14px; align-items:center; }
+  .topbar-right a{ display:flex; align-items:center; }
+  .topbar-right svg{ width:14px; height:14px; fill:rgba(245,241,232,0.75); transition:fill .15s; }
+  .topbar-right a:hover svg{ fill:var(--saffron); }
+  @media (max-width:700px){ .topbar-inner{ font-size:10.5px; } .topbar-left{ gap:10px; } }
+
+  /* ===== NAV ===== */
+  header{ position:sticky; top:0; z-index:60; background:var(--navy); border-bottom:3px solid var(--saffron); }
+  .nav-wrap{ max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 24px; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{ width:40px; height:40px; border-radius:50%; overflow:hidden; border:2px solid var(--saffron); flex-shrink:0; background:var(--navy-deep); }
+  .brand-mark img{ width:100%; height:100%; object-fit:cover; }
+  .brand-name{ color:var(--chalk); font-size:17px; font-weight:600; line-height:1.15; }
+  .brand-name small{ display:block; font-family:'Inter'; text-transform:none; letter-spacing:0; font-size:11px; color:var(--saffron); font-weight:500; }
+  nav ul{ display:flex; gap:24px; align-items:center; }
+  nav a{ color:var(--chalk); font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; padding:6px 2px; border-bottom:2px solid transparent; transition:border-color .2s; }
+  nav a:hover{ border-color:var(--saffron); }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--chalk); font-size:24px; cursor:pointer; }
+
+  @media (max-width:960px){
+    nav ul{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--navy); flex-direction:column; align-items:flex-start; gap:0; border-top:1px solid var(--line); max-height:80vh; overflow-y:auto; }
+    nav ul.open{ display:flex; }
+    nav a{ display:block; padding:14px 24px; border-bottom:1px solid var(--line); width:100%; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ===== NOTICE TICKER ===== */
+  .ticker-wrap{ background:var(--saffron); overflow:hidden; white-space:nowrap; position:relative; }
+  .ticker-wrap::before, .ticker-wrap::after{ content:""; position:absolute; top:0; bottom:0; width:36px; z-index:2; pointer-events:none; }
+  .ticker-wrap::before{ left:0; background:linear-gradient(90deg, var(--saffron), transparent); }
+  .ticker-wrap::after{ right:0; background:linear-gradient(-90deg, var(--saffron), transparent); }
+  .ticker{ display:inline-flex; gap:60px; padding:9px 0; animation:ticker 26s linear infinite; }
+  .ticker span{ font-family:'Roboto Mono'; font-size:12px; color:var(--navy-deep); font-weight:600; letter-spacing:0.02em; }
+  @keyframes ticker{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .ticker{ animation:none; overflow-x:auto; } }
+
+  /* ===== HERO ===== */
+  .hero{ background: radial-gradient(ellipse at 75% -10%, rgba(217,138,43,0.25), transparent 55%), var(--navy-deep); padding:56px 24px 70px; position:relative; overflow:hidden; }
+  .hero-inner{ max-width:1180px; margin:0 auto; position:relative; z-index:2; }
+  .eyebrow{ color:var(--saffron); font-family:'Roboto Mono'; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:14px; }
+  .hero h1{ color:var(--chalk); font-size:clamp(32px,5vw,58px); font-weight:700; line-height:1.05; max-width:760px; }
+  .hero h1 em{ color:var(--saffron); font-style:normal; }
+  .hero p{ color:rgba(245,241,232,0.75); max-width:560px; margin-top:18px; font-size:16px; }
+  .hero-ctas{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+  .btn{ display:inline-block; padding:13px 26px; font-family:'Oswald'; text-transform:uppercase; letter-spacing:0.06em; font-size:14px; font-weight:600; border-radius:3px; cursor:pointer; border:2px solid transparent; transition:background .15s, transform .1s; }
+  .btn-primary{ background:var(--saffron); color:var(--navy-deep); }
+  .btn-primary:hover{ background:#e69a3d; }
+  .btn-ghost{ border-color:var(--chalk); color:var(--chalk); background:transparent; }
+  .btn-ghost:hover{ background:rgba(245,241,232,0.08); }
+
+  .stat-strip{ display:flex; gap:0; margin-top:44px; max-width:760px; flex-wrap:wrap; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .stat-cell{ flex:1; min-width:130px; padding:18px 20px; border-right:1px solid var(--line); cursor:default; transition:background .2s; }
+  .stat-cell:last-child{ border-right:none; }
+  .stat-cell:hover{ background:rgba(217,138,43,0.08); }
+  .stat-cell .num{ font-family:'Oswald'; font-size:28px; color:var(--saffron); font-weight:700; }
+  .stat-cell .lbl{ font-family:'Roboto Mono'; font-size:10px; color:rgba(245,241,232,0.6); text-transform:uppercase; letter-spacing:0.1em; margin-top:2px; }
+
+  .court-divider{ height:32px; background:var(--chalk); position:relative; }
+  .court-divider svg{ position:absolute; top:0; left:0; width:100%; height:100%; }
+
+  section{ padding:64px 24px; max-width:1180px; margin:0 auto; }
+  .section-head{ margin-bottom:32px; }
+  .section-head .eyebrow{ color:var(--saffron-deep); }
+  .section-head h2{ font-size:clamp(24px,3.2vw,36px); color:var(--navy); }
+  .section-head p.lead{ margin-top:10px; max-width:640px; color:#5c564c; font-size:15px; text-transform:none; letter-spacing:0; font-family:'Inter'; }
+
+  /* ===== QUICK ACCESS ===== */
+  .quick-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .quick-card{ background:#fff; border:1.5px solid #e6ded0; border-radius:8px; padding:22px 18px; transition:border-color .15s, transform .15s, box-shadow .15s; display:block; }
+  .quick-card:hover{ border-color:var(--saffron); transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,0.08); }
+  .quick-icon{ font-size:26px; }
+  .quick-card h3{ font-size:14.5px; margin-top:12px; text-transform:none; letter-spacing:0; }
+  .quick-card p{ font-size:12.5px; color:#8a8378; margin-top:5px; font-family:'Roboto Mono'; }
+
+  /* ===== ABOUT ===== */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:start; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p{ color:#3a352c; font-size:15px; margin-bottom:14px; }
+  .pillar-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .pillar{ font-family:'Roboto Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; padding:8px 14px; border-radius:20px; background:#efe4d2; color:var(--saffron-deep); border:1px solid #e0cfa9; }
+  .about-photo{ border-radius:8px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.18); position:relative; aspect-ratio:4/3; }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; }
+  .fact-list{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+  .fact-list li{ display:flex; gap:10px; font-size:14px; color:#3a352c; align-items:flex-start; }
+  .fact-list li .dot{ width:7px; height:7px; border-radius:50%; background:var(--saffron); margin-top:7px; flex-shrink:0; }
+  .leadership-note{ margin-top:24px; background:#fff; border:1px dashed #d8c9a8; border-radius:8px; padding:18px 20px; }
+  .leadership-note .tag{ font-family:'Roboto Mono'; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--saffron-deep); }
+  .leadership-note p{ font-size:13.5px; color:#5c564c; margin-top:6px; }
+
+  /* ===== PIPELINE ===== */
+  .pipeline-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+  .pipe-card{ background:#fff; border:1.5px solid #e6ded0; border-radius:8px; padding:18px 16px; cursor:pointer; transition:border-color .15s, transform .15s, box-shadow .15s; }
+  .pipe-card:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,0.08); border-color:var(--saffron); }
+  .pipe-card.open{ border-color:var(--saffron); background:#fffaf2; }
+  .pipe-num{ font-family:'Roboto Mono'; font-size:11px; color:var(--saffron-deep); }
+  .pipe-card h3{ font-size:17px; margin-top:6px; text-transform:none; letter-spacing:0; }
+  .pipe-card .sub{ font-family:'Roboto Mono'; font-size:11px; color:#8a8378; margin-top:4px; }
+  .pipe-detail{ max-height:0; overflow:hidden; transition:max-height .25s ease; font-size:13px; color:#5c564c; }
+  .pipe-card.open .pipe-detail{ max-height:100px; margin-top:10px; padding-top:10px; border-top:1px dashed #e0cfa9; }
+
+  /* ===== NETWORK (schools & clubs) ===== */
+  .network{ background:var(--navy); position:relative; }
+  .network .section-head h2, .network .eyebrow{ color:var(--chalk); }
+  .network .eyebrow{ color:var(--saffron); }
+  .network .section-head p.lead{ color:rgba(245,241,232,0.65); }
+  .network-grid{ display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+  @media (max-width:800px){ .network-grid{ grid-template-columns:1fr; } }
+  .network-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .network-stat{ background:rgba(245,241,232,0.05); border:1px solid var(--line); border-radius:8px; padding:20px; text-align:center; }
+  .network-stat .num{ font-family:'Oswald'; font-size:30px; color:var(--saffron); }
+  .network-stat .lbl{ font-family:'Roboto Mono'; font-size:10.5px; color:rgba(245,241,232,0.6); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px; }
+  .network-copy p{ color:rgba(245,241,232,0.75); font-size:15px; margin-bottom:14px; }
+
+  /* ===== EVENTS ===== */
+  .chip-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; align-items:center; }
+  .chip{ font-family:'Roboto Mono'; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; padding:8px 16px; border-radius:20px; border:1.5px solid #ccc2ac; background:#fff; color:#6b6459; cursor:pointer; transition:all .15s; }
+  .chip:hover{ border-color:var(--saffron); color:var(--saffron-deep); }
+  .chip.active{ background:var(--navy); border-color:var(--navy); color:var(--chalk); }
+  .event-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .event-card{ background:#fff; border:1px solid #e6ded0; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+  .event-photo{ height:170px; overflow:hidden; background:var(--navy); }
+  .event-photo img{ width:100%; height:100%; object-fit:cover; }
+  .event-body{ padding:18px 20px 20px; }
+  .event-tag{ font-family:'Roboto Mono'; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--saffron-deep); display:inline-block; background:#efe4d2; padding:3px 10px; border-radius:12px; }
+  .event-body h3{ font-size:16px; margin-top:10px; text-transform:none; letter-spacing:0; }
+  .event-meta{ font-family:'Roboto Mono'; font-size:12px; color:#8a8378; margin-top:8px; }
+
+  /* Notice / circular card */
+  .notice-card{ display:flex; gap:16px; background:#fff; border:1px solid #e6ded0; border-left:4px solid var(--saffron); border-radius:6px; padding:16px 18px; margin-bottom:28px; align-items:flex-start; flex-wrap:wrap; }
+  .notice-card .n-icon{ font-size:22px; }
+  .notice-card h4{ font-size:14.5px; text-transform:none; letter-spacing:0; font-family:'Oswald'; }
+  .notice-card p{ font-size:13px; color:#6b6459; margin-top:4px; font-family:'Roboto Mono'; }
+  .notice-card .n-cta{ margin-left:auto; font-family:'Roboto Mono'; font-size:11px; color:var(--saffron-deep); text-transform:uppercase; letter-spacing:0.06em; align-self:center; }
+
+  /* ===== ACHIEVEMENTS ===== */
+  .ach-strip{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px; }
+  .ach-pill{ flex:1; min-width:120px; background:var(--navy); color:var(--chalk); border-radius:8px; padding:20px; text-align:center; }
+  .ach-pill .lv{ font-family:'Oswald'; font-size:22px; color:var(--saffron); }
+  .ach-pill .ds{ font-family:'Roboto Mono'; font-size:11px; opacity:.7; margin-top:4px; text-transform:uppercase; }
+  .quote-block{ background:#fff; border-left:4px solid var(--saffron); padding:24px 28px; border-radius:4px; font-size:17px; font-style:italic; color:#3a352c; }
+
+  /* ===== NEWS / HIGHLIGHTS ===== */
+  .news-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; }
+  .news-card{ background:#fff; border:1px solid #e6ded0; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+  .news-thumb{ height:150px; overflow:hidden; }
+  .news-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .news-body{ padding:18px 20px 22px; }
+  .news-tag{ font-family:'Roboto Mono'; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--saffron-deep); }
+  .news-body h3{ font-size:16px; margin-top:8px; text-transform:none; letter-spacing:0; }
+  .news-body p{ font-size:13.5px; color:#5c564c; margin-top:8px; }
+  .news-date{ font-family:'Roboto Mono'; font-size:11px; color:#a19a8b; margin-top:12px; display:block; }
+
+  /* ===== GALLERY ===== */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .gal-item{ position:relative; border-radius:6px; overflow:hidden; cursor:pointer; aspect-ratio:4/3; }
+  .gal-item img{ width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+  .gal-item:hover img{ transform:scale(1.06); }
+  .gal-caption{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(transparent, rgba(0,0,0,0.75)); color:#fff; font-family:'Roboto Mono'; font-size:11px; padding:20px 12px 10px; }
+  .lightbox{ position:fixed; inset:0; background:rgba(11,23,41,0.94); z-index:100; display:none; align-items:center; justify-content:center; padding:40px; flex-direction:column; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:min(90vw,800px); max-height:70vh; object-fit:contain; border-radius:6px; }
+  .lightbox .cap{ color:var(--chalk); font-family:'Roboto Mono'; font-size:13px; margin-top:14px; }
+  .lightbox-close{ position:absolute; top:24px; right:28px; color:var(--chalk); font-size:28px; background:none; border:none; cursor:pointer; }
+  .lightbox-nav{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(245,241,232,0.1); border:1px solid var(--line); color:var(--chalk); font-size:22px; width:44px; height:44px; border-radius:50%; cursor:pointer; }
+  .lightbox-nav.prev{ left:20px; } .lightbox-nav.next{ right:20px; }
+
+  /* ===== REGISTRATION / CONTACT ===== */
+  .contact{ background:var(--navy-deep); position:relative; }
+  .contact::before{ content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 20% 20%, rgba(217,138,43,0.14), transparent 50%); }
+  .contact .section-head h2, .contact .eyebrow{ color:var(--chalk); }
+  .contact .eyebrow{ color:var(--saffron); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; position:relative; z-index:1; }
+  @media (max-width:800px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-copy p{ color:rgba(245,241,232,0.75); margin-bottom:20px; font-size:15px; }
+  .contact-item{ display:flex; gap:14px; margin-bottom:18px; align-items:flex-start; }
+  .contact-item .lbl{ font-family:'Roboto Mono'; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--saffron); }
+  .contact-item .val{ color:var(--chalk); font-size:14px; margin-top:3px; }
+  .contact-item .val a:hover{ color:var(--saffron); }
+  .reg-note{ margin-top:26px; background:rgba(245,241,232,0.06); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+  .reg-note .tag{ font-family:'Roboto Mono'; font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--saffron); }
+  .reg-note p{ color:rgba(245,241,232,0.7); font-size:13px; margin-top:6px; }
+
+  .card-form{ background:var(--chalk); border-radius:8px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-family:'Roboto Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#6b6459; margin-bottom:6px; }
+  .field input, .field select, .field textarea{ width:100%; padding:11px 12px; border:1.5px solid #ccc2ac; border-radius:4px; font-family:'Inter'; font-size:14px; background:#fff; }
+  .field textarea{ resize:vertical; min-height:80px; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:2px solid var(--saffron); outline-offset:1px; border-color:var(--saffron); }
+  .submit-btn{ width:100%; background:var(--red); color:var(--chalk); border:none; padding:14px; font-family:'Oswald'; text-transform:uppercase; letter-spacing:0.06em; font-size:14px; font-weight:600; border-radius:4px; cursor:pointer; margin-top:6px; }
+  .submit-btn:hover{ background:#943026; }
+  .submit-btn:disabled{ opacity:0.6; cursor:default; }
+  .form-msg{ font-family:'Roboto Mono'; font-size:12px; margin-top:12px; }
+  .form-msg.ok{ color:#8fd19e; }
+  .form-msg.err{ color:#e08b83; }
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--navy); border-top:3px solid var(--saffron); padding:44px 24px 24px; }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; }
+  footer p{ color:rgba(245,241,232,0.55); font-size:13px; max-width:320px; }
+  .footer-social{ display:flex; gap:10px; margin-top:14px; }
+  .footer-social a{ width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; transition:border-color .15s, background .15s; }
+  .footer-social a:hover{ border-color:var(--saffron); background:rgba(217,138,43,0.1); }
+  .footer-social svg{ width:16px; height:16px; fill:var(--chalk); }
+  .footer-cols{ display:flex; gap:48px; flex-wrap:wrap; }
+  .footer-col h4{ color:var(--saffron); font-family:'Roboto Mono'; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:12px; }
+  .footer-col a{ display:block; color:rgba(245,241,232,0.7); font-size:13px; margin-bottom:9px; }
+  .footer-col a:hover{ color:var(--chalk); }
+  .footer-bottom{ max-width:1180px; margin:30px auto 0; border-top:1px solid var(--line); padding-top:18px; color:rgba(245,241,232,0.4); font-size:12px; font-family:'Roboto Mono'; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ scroll-behavior:auto !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span>🏅 Affiliated with Bihar Basketball Association</span>
+      <span>Road No. 01, Aliganj, Gaya, Bihar</span>
+    </div>
+    <div class="topbar-right">
+      <span>+91 85078 66536</span>
+      <a href="#" id="fbTopLink" target="_blank" rel="noopener" title="Facebook — handle to be confirmed" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.16 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.78 8.44-4.93 8.44-9.94z"/></svg>
+      </a>
+      <a href="#" id="igTopLink" target="_blank" rel="noopener" title="Instagram — handle to be confirmed" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.3.06 2.2.27 2.98.58a6 6 0 012.17 1.4 6 6 0 011.4 2.17c.31.78.52 1.67.58 2.98.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.3-.27 2.2-.58 2.98a6 6 0 01-1.4 2.17 6 6 0 01-2.17 1.4c-.78.31-1.67.52-2.98.58-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.3-.06-2.2-.27-2.98-.58a6 6 0 01-2.17-1.4 6 6 0 01-1.4-2.17c-.31-.78-.52-1.67-.58-2.98C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.3.27-2.2.58-2.98a6 6 0 011.4-2.17 6 6 0 012.17-1.4c.78-.31 1.67-.52 2.98-.58C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1.05.05-1.62.22-2 .37a3.6 3.6 0 00-1.34.87 3.6 3.6 0 00-.87 1.34c-.15.38-.32.95-.37 2C2.6 9.68 2.6 10.05 2.6 12s0 2.32.07 3.36c.05 1.05.22 1.62.37 2a3.6 3.6 0 00.87 1.34 3.6 3.6 0 001.34.87c.38.15.95.32 2 .37 1.24.06 1.6.07 4.76.07s3.52 0 4.76-.07c1.05-.05 1.62-.22 2-.37a3.6 3.6 0 001.34-.87 3.6 3.6 0 00.87-1.34c.15-.38.32-.95.37-2 .06-1.24.07-1.6.07-3.36s0-2.32-.07-3.36c-.05-1.05-.22-1.62-.37-2a3.6 3.6 0 00-.87-1.34 3.6 3.6 0 00-1.34-.87c-.38-.15-.95-.32-2-.37C15.52 4 15.15 4 12 4zm0 3.6a4.4 4.4 0 110 8.8 4.4 4.4 0 010-8.8zm0 1.8a2.6 2.6 0 100 5.2 2.6 2.6 0 000-5.2zm4.6-2a1.03 1.03 0 110 2.06 1.03 1.03 0 010-2.06z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="brand">
+      <div class="brand-mark"><img src="https://elegant-moonbeam-a8c8e1.netlify.app/assets/gdba-logo.png" alt="GDBA logo"></div>
+      <div class="brand-name">Gaya District<small>Basketball Association</small></div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#teams">Teams</a></li>
+        <li><a href="#network">Network</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>🏆 1st U-19 Inter School / Club Basketball Tournament — 12–14 April 2026, Gaya</span>
+    <span>🥇 U-14 Bihar State Youth Championship — Girls, Winner, Darbhanga</span>
+    <span>🏀 Welcome to Gaya District Basketball Association — Official Website</span>
+    <span>📍 Affiliated with Bihar Basketball Association</span>
+    <span>🏆 1st U-19 Inter School / Club Basketball Tournament — 12–14 April 2026, Gaya</span>
+    <span>🥇 U-14 Bihar State Youth Championship — Girls, Winner, Darbhanga</span>
+    <span>🏀 Welcome to Gaya District Basketball Association — Official Website</span>
+    <span>📍 Affiliated with Bihar Basketball Association</span>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">Gaya, Bihar · Est. 2008 · Affiliated with Bihar Basketball Association</div>
+    <h1>Promoting Basketball. <em>Developing Players.</em> Building Champions.</h1>
+    <p>GDBA is building a stronger basketball culture in Gaya through grassroots development, quality competition, coaching and opportunities for young athletes.</p>
+    <div class="hero-ctas">
+      <a href="#events" class="btn btn-primary">Explore Basketball</a>
+      <a href="#about" class="btn btn-ghost">About GDBA →</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-cell"><div class="num">2008</div><div class="lbl">Established</div></div>
+      <div class="stat-cell"><div class="num">18+</div><div class="lbl">Schools</div></div>
+      <div class="stat-cell"><div class="num">5</div><div class="lbl">Clubs</div></div>
+      <div class="stat-cell"><div class="num">6</div><div class="lbl">Age Categories</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="court-divider">
+  <svg viewBox="0 0 1200 32" preserveAspectRatio="none">
+    <line x1="0" y1="16" x2="1200" y2="16" stroke="#D98A2B" stroke-width="2"/>
+    <circle cx="600" cy="16" r="14" fill="none" stroke="#12233D" stroke-width="2"/>
+  </svg>
+</div>
+
+<section id="quick-access">
+  <div class="section-head">
+    <div class="eyebrow">Quick Access</div>
+    <h2>What Are You Looking For?</h2>
+    <p class="lead">Everything you need as a player, parent, coach or basketball fan across Gaya.</p>
+  </div>
+  <div class="quick-grid">
+    <a href="#contact" class="quick-card"><div class="quick-icon">🏀</div><h3>Player Enquiry</h3><p>Register your interest with GDBA</p></a>
+    <a href="#events" class="quick-card"><div class="quick-icon">🏆</div><h3>Upcoming Events</h3><p>Tournaments &amp; championships</p></a>
+    <a href="#news" class="quick-card"><div class="quick-icon">📋</div><h3>Latest News</h3><p>Results &amp; announcements</p></a>
+    <a href="#network" class="quick-card"><div class="quick-icon">🏫</div><h3>Schools &amp; Clubs</h3><p>Our district network</p></a>
+    <a href="#teams" class="quick-card"><div class="quick-icon">🧭</div><h3>Teams &amp; Pathways</h3><p>From youth to senior level</p></a>
+    <a href="#gallery" class="quick-card"><div class="quick-icon">📸</div><h3>Gallery</h3><p>Champions &amp; moments</p></a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">Who We Are</div>
+    <h2>A basketball community built in Gaya.</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>Established in 2008 with a small group of around 20 players, GDBA has grown into a district-wide basketball community working with schools and clubs to create pathways for young athletes.</p>
+      <p>Our work focuses on grassroots participation, structured training, district competitions, talent identification and opportunities to represent Gaya at state and national levels.</p>
+      <ul class="fact-list">
+        <li><span class="dot"></span> Grassroots development across 18+ schools and 5 clubs</li>
+        <li><span class="dot"></span> Sub-Junior, Junior, Youth, U-14, U-17, U-19 and Senior pathways</li>
+        <li><span class="dot"></span> Dedicated focus on girls' basketball development</li>
+        <li><span class="dot"></span> Coach and talent identification support</li>
+      </ul>
+      <div class="pillar-row">
+        <span class="pillar">Grassroots Development</span>
+        <span class="pillar">Talent Identification</span>
+        <span class="pillar">Coach Development</span>
+        <span class="pillar">Girls' Basketball</span>
+      </div>
+      <div class="leadership-note">
+        <div class="tag">Leadership</div>
+        <p>GDBA is run by a district office and volunteer organisers based in Aliganj, Gaya. For the current list of office bearers, please reach out via the contact section below.</p>
+      </div>
+      <div class="hero-ctas" style="margin-top:24px;">
+        <a href="#contact" class="btn btn-primary" style="color:#0B1729;">Connect with GDBA ↗</a>
+      </div>
+    </div>
+    <div class="about-photo">
+      <img src="https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-2.jpg" alt="Gaya girls basketball team with medals">
+    </div>
+  </div>
+</section>
+
+<section id="teams">
+  <div class="section-head">
+    <div class="eyebrow">The Pipeline</div>
+    <h2>Teams &amp; Pathways</h2>
+    <p class="lead">From first exposure to competitive basketball, GDBA supports players across age categories. Tap a category to learn more.</p>
+  </div>
+  <div class="pipeline-grid" id="pipelineGrid"></div>
+</section>
+
+<section id="network" class="network">
+  <div class="section-head">
+    <div class="eyebrow">Our Reach</div>
+    <h2>Basketball Across Gaya District</h2>
+    <p class="lead">GDBA works with schools and clubs across the district to identify and nurture young talent early.</p>
+  </div>
+  <div class="network-grid">
+    <div class="network-copy">
+      <p>What began with around 20 players in 2008 has grown into a network spanning schools and clubs throughout Gaya, feeding a structured pathway from youth participation up to state and national representation.</p>
+      <p>GDBA works closely with the Bihar Basketball Association to align local competition, coaching standards and player pathways with the state and national system.</p>
+    </div>
+    <div class="network-stats">
+      <div class="network-stat"><div class="num">18+</div><div class="lbl">Partner Schools</div></div>
+      <div class="network-stat"><div class="num">5</div><div class="lbl">Affiliated Clubs</div></div>
+      <div class="network-stat"><div class="num">6</div><div class="lbl">Age Categories</div></div>
+      <div class="network-stat"><div class="num">2008</div><div class="lbl">Founded</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="section-head">
+    <div class="eyebrow">On the Court</div>
+    <h2>Events &amp; Championships</h2>
+  </div>
+  <div class="notice-card">
+    <div class="n-icon">📌</div>
+    <div>
+      <h4>1st U-19 Inter School / Club Basketball Tournament — 12–14 April 2026</h4>
+      <p>Gaya · District competition · Latest official notice from GDBA</p>
+    </div>
+    <a href="#contact" class="n-cta">Enquire →</a>
+  </div>
+  <div class="chip-row" id="eventChips">
+    <button class="chip active" data-tag="all">All</button>
+    <button class="chip" data-tag="District">District</button>
+    <button class="chip" data-tag="State">State</button>
+    <button class="chip" data-tag="League">League</button>
+  </div>
+  <div class="event-grid" id="eventGrid"></div>
+</section>
+
+<section id="achievements">
+  <div class="section-head">
+    <div class="eyebrow">Our Record</div>
+    <h2>Championships are the result. Development is the mission.</h2>
+    <p class="lead">GDBA teams have recorded success across district and state-level competitions, including U-14, U-17, U-19 and Senior categories.</p>
+  </div>
+  <div class="ach-strip">
+    <div class="ach-pill"><div class="lv">U-14</div><div class="ds">State success</div></div>
+    <div class="ach-pill"><div class="lv">U-17</div><div class="ds">State success</div></div>
+    <div class="ach-pill"><div class="lv">U-19</div><div class="ds">State success</div></div>
+    <div class="ach-pill"><div class="lv">Senior</div><div class="ds">Senior success</div></div>
+  </div>
+  <div class="quote-block">"Sport develops discipline, confidence and leadership — and gives young people the courage to keep moving forward."</div>
+</section>
+
+<section id="news">
+  <div class="section-head">
+    <div class="eyebrow">In The News</div>
+    <h2>Recent Highlights</h2>
+    <p class="lead">Championship coverage highlights Gaya's growing basketball culture, with district teams competing strongly at state level.</p>
+  </div>
+  <div class="news-grid" id="newsGrid"></div>
+</section>
+
+<section id="gallery">
+  <div class="section-head">
+    <div class="eyebrow">Moments</div>
+    <h2>From the GDBA Gallery</h2>
+    <p class="lead">Championships, medals, teams and the people behind the game. Tap any photo to view it larger.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="cap" id="lightboxCap"></div>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Next">›</button>
+</div>
+
+<section id="contact" class="contact">
+  <div class="section-head">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Let's grow basketball in Gaya.</h2>
+    <p class="lead" style="color:rgba(245,241,232,0.6);">For player development, team registration, tournaments, selection trials, coaching and association enquiries.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <div class="contact-item">
+        <div>
+          <div class="lbl">Office</div>
+          <div class="val">Road No. 01, Aliganj, Gaya, Bihar</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="lbl">Phone</div>
+          <div class="val"><a href="tel:+918507866536">+91 85078 66536</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="lbl">Email</div>
+          <div class="val"><a href="mailto:gdba.official@gmail.com">gdba.official@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="reg-note">
+        <div class="tag">Player Registration</div>
+        <p>Online registration is not yet live for GDBA. Send an enquiry using the form and our office will follow up with next steps — the same way tournament and trial sign-ups are currently handled.</p>
+      </div>
+    </div>
+
+    <form class="card-form" id="enquiryForm">
+      <div class="field">
+        <label for="eName">Full Name</label>
+        <input id="eName" required placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="eReason">Enquiry Type</label>
+        <select id="eReason" required>
+          <option value="">Select</option>
+          <option>Player Registration</option>
+          <option>Selection Trials</option>
+          <option>Coaching</option>
+          <option>Tournament / Event</option>
+          <option>General Association Enquiry</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="eContact">Email or Phone</label>
+        <input id="eContact" required placeholder="you@email.com">
+      </div>
+      <div class="field">
+        <label for="eMsg">Message</label>
+        <textarea id="eMsg" placeholder="Tell us a bit more…"></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Send Enquiry</button>
+      <div id="formMsg" class="form-msg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="brand-name" style="color:#F5F1E8;">Gaya District<small>Basketball Association</small></div>
+      <p>Promoting Basketball. Developing Players. Building Champions. Gaya, Bihar — established 2008. Affiliated with Bihar Basketball Association.</p>
+      <div class="footer-social">
+        <a href="#" id="fbFooterLink" target="_blank" rel="noopener" title="Facebook — handle to be confirmed" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.16 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.78 8.44-4.93 8.44-9.94z"/></svg>
+        </a>
+        <a href="#" id="igFooterLink" target="_blank" rel="noopener" title="Instagram — handle to be confirmed" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.3.06 2.2.27 2.98.58a6 6 0 012.17 1.4 6 6 0 011.4 2.17c.31.78.52 1.67.58 2.98.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.3-.27 2.2-.58 2.98a6 6 0 01-1.4 2.17 6 6 0 01-2.17 1.4c-.78.31-1.67.52-2.98.58-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.3-.06-2.2-.27-2.98-.58a6 6 0 01-2.17-1.4 6 6 0 01-1.4-2.17c-.31-.78-.52-1.67-.58-2.98C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.3.27-2.2.58-2.98a6 6 0 011.4-2.17 6 6 0 012.17-1.4c.78-.31 1.67-.52 2.98-.58C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1.05.05-1.62.22-2 .37a3.6 3.6 0 00-1.34.87 3.6 3.6 0 00-.87 1.34c-.15.38-.32.95-.37 2C2.6 9.68 2.6 10.05 2.6 12s0 2.32.07 3.36c.05 1.05.22 1.62.37 2a3.6 3.6 0 00.87 1.34 3.6 3.6 0 001.34.87c.38.15.95.32 2 .37 1.24.06 1.6.07 4.76.07s3.52 0 4.76-.07c1.05-.05 1.62-.22 2-.37a3.6 3.6 0 001.34-.87 3.6 3.6 0 00.87-1.34c.15-.38.32-.95.37-2 .06-1.24.07-1.6.07-3.36s0-2.32-.07-3.36c-.05-1.05-.22-1.62-.37-2a3.6 3.6 0 00-.87-1.34 3.6 3.6 0 00-1.34-.87c-.38-.15-.95-.32-2-.37C15.52 4 15.15 4 12 4zm0 3.6a4.4 4.4 0 110 8.8 4.4 4.4 0 010-8.8zm0 1.8a2.6 2.6 0 100 5.2 2.6 2.6 0 000-5.2zm4.6-2a1.03 1.03 0 110 2.06 1.03 1.03 0 010-2.06z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Association</h4>
+        <a href="#about">About</a>
+        <a href="#teams">Teams</a>
+        <a href="#network">Network</a>
+        <a href="#events">Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <a href="#achievements">Achievements</a>
+        <a href="#news">News</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:gdba.official@gmail.com">gdba.official@gmail.com</a>
+        <a href="tel:+918507866536">+91 85078 66536</a>
+        <a href="#contact">Player Enquiry</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© Gaya District Basketball Association. All rights reserved.</span>
+    <span>Affiliated with Bihar Basketball Association</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+
+  /* ================= DATA (from GDBA's official site) ================= */
+  const pipelineData = [
+    { num:'01', name:'Senior', sub:'Men & Women', detail:'The top competitive level, representing Gaya at state and national events.' },
+    { num:'02', name:'U-19', sub:'Junior competition', detail:'Junior competitive pathway feeding into senior selection.' },
+    { num:'03', name:'U-17', sub:'Youth development', detail:'Structured training and district-level youth competition.' },
+    { num:'04', name:'U-14', sub:'Sub-junior pathway', detail:'Early competitive exposure and skills development.' },
+    { num:'05', name:'Junior', sub:'Competitive pathway', detail:'Bridging grassroots participation into structured competition.' },
+    { num:'06', name:'Youth', sub:'Future champions', detail:"First exposure to the game for the district's youngest players." },
+  ];
+
+  const eventData = [
+    { tag:'District', title:'1st U-19 Inter School / Club Basketball Tournament', meta:'12–14 April 2026 · Gaya', img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/tournament-2026.jpg' },
+    { tag:'State', title:'U-14 Bihar State Youth Basketball Championship', meta:'Girls · Winner · Darbhanga', img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-3.jpg' },
+    { tag:'State', title:'12th Junior Bihar State Basketball Championship', meta:'Gaya · District-hosted championship', img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-1.jpg' },
+    { tag:'League', title:"Asmita Khelo India Women's League", meta:"Women's basketball development", img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-2.jpg' },
+  ];
+
+  const newsData = [
+    { tag:'Championship', title:"Gaya's girls make their mark", body:'Recent championship coverage highlights Gaya\\u2019s growing basketball culture, with district teams competing strongly at state level and players receiving individual recognition.', date:'2026', img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/newspaper.jpg' },
+    { tag:'Tournament', title:'1st U-19 Inter School / Club Tournament announced', body:'GDBA confirmed dates of 12\\u201314 April 2026 for the district\\u2019s first Inter School / Club basketball tournament in Gaya.', date:'2026', img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/tournament-2026.jpg' },
+    { tag:'State Result', title:'Girls crowned U-14 State Champions in Darbhanga', body:'Gaya\\u2019s U-14 girls\\u2019 team won the Bihar State Youth Basketball Championship, one of several state-level results for the district.', date:'2026', img:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-3.jpg' },
+  ];
+
+  const galleryData = [
+    { src:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-1.jpg', cap:"Champions' moment" },
+    { src:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-2.jpg', cap:'Team · medals · pride' },
+    { src:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/champions-3.jpg', cap:'Winning together' },
+    { src:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/tournament-2026.jpg', cap:'Inter School / Club Tournament 2026' },
+    { src:'https://elegant-moonbeam-a8c8e1.netlify.app/assets/newspaper.jpg', cap:'Basketball in the news' },
+  ];
+
+  /* ================= PIPELINE ================= */
+  const pipelineGrid = document.getElementById('pipelineGrid');
+  pipelineGrid.innerHTML = pipelineData.map((p, i) => `
+    <div class="pipe-card" data-idx="${i}">
+      <div class="pipe-num">${p.num}</div>
+      <h3>${p.name}</h3>
+      <div class="sub">${p.sub}</div>
+      <div class="pipe-detail">${p.detail}</div>
+    </div>
+  `).join('');
+  pipelineGrid.querySelectorAll('.pipe-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('open'));
+  });
+
+  /* ================= EVENTS ================= */
+  const eventGrid = document.getElementById('eventGrid');
+  function renderEvents(filter){
+    const list = filter === 'all' ? eventData : eventData.filter(e => e.tag === filter);
+    eventGrid.innerHTML = list.map(e => `
+      <div class="event-card">
+        <div class="event-photo"><img src="${e.img}" alt="${e.title}"></div>
+        <div class="event-body">
+          <span class="event-tag">${e.tag}</span>
+          <h3>${e.title}</h3>
+          <div class="event-meta">${e.meta}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.querySelectorAll('#eventChips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#eventChips .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderEvents(chip.dataset.tag);
+    });
+  });
+  renderEvents('all');
+
+  /* ================= NEWS ================= */
+  const newsGrid = document.getElementById('newsGrid');
+  newsGrid.innerHTML = newsData.map(n => `
+    <div class="news-card">
+      <div class="news-thumb"><img src="${n.img}" alt="${n.title}"></div>
+      <div class="news-body">
+        <div class="news-tag">${n.tag}</div>
+        <h3>${n.title}</h3>
+        <p>${n.body}</p>
+        <span class="news-date">${n.date}</span>
+      </div>
+    </div>
+  `).join('');
+
+  /* ================= GALLERY + LIGHTBOX ================= */
+  const galleryGrid = document.getElementById('galleryGrid');
+  galleryGrid.innerHTML = galleryData.map((g, i) => `
+    <div class="gal-item" data-idx="${i}">
+      <img src="${g.src}" alt="${g.cap}" loading="lazy">
+      <div class="gal-caption">${g.cap}</div>
+    </div>
+  `).join('');
+
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  let lbIndex = 0;
+
+  function openLightbox(i){
+    lbIndex = i;
+    lbImg.src = galleryData[i].src;
+    lbImg.alt = galleryData[i].cap;
+    lbCap.textContent = galleryData[i].cap;
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  function stepLightbox(dir){
+    lbIndex = (lbIndex + dir + galleryData.length) % galleryData.length;
+    openLightbox(lbIndex);
+  }
+
+  galleryGrid.querySelectorAll('.gal-item').forEach(item => {
+    item.addEventListener('click', () => openLightbox(Number(item.dataset.idx)));
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightboxNext').addEventListener('click', () => stepLightbox(1));
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowLeft') stepLightbox(-1);
+    if(e.key === 'ArrowRight') stepLightbox(1);
+  });
+
+  /* ================= CONTACT FORM -> persistent storage ================= */
+  const form = document.getElementById('enquiryForm');
+  const msg = document.getElementById('formMsg');
+  const btn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    msg.textContent = '';
+    msg.className = 'form-msg';
+
+    const entry = {
+      name: document.getElementById('eName').value.trim(),
+      reason: document.getElementById('eReason').value,
+      contact: document.getElementById('eContact').value.trim(),
+      message: document.getElementById('eMsg').value.trim(),
+      submitted: new Date().toISOString()
+    };
+
+    try{
+      const key = 'enquiry:' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+      const result = await window.storage.set(key, JSON.stringify(entry), true);
+      if(result){
+        msg.textContent = `Thanks, ${entry.name.split(' ')[0]}! Your enquiry has been received — GDBA will get back to you soon.`;
+        msg.classList.add('ok');
+        form.reset();
+      } else {
+        throw new Error('no result');
+      }
+    }catch(err){
+      msg.textContent = 'Something went wrong submitting — please try again, or reach us directly by phone or email.';
+      msg.classList.add('err');
+    }finally{
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
